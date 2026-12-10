@@ -1,15 +1,12 @@
 # macos-app-cycle
 
-One command per app for keyboard launchers on macOS: switch to the app, or, if it is
-already in front, go to its next window. It only uses windows on the display under the
-mouse pointer, so with several monitors you stay on the one you are working on.
+One command per app for macOS hotkeys: switch to the app, or, if it is already in front,
+go to its next window. It only uses windows on the display under the mouse pointer, so
+with several monitors you stay on the one you are working on.
 
 ```sh
 macos-app-cycle "/Applications/Visual Studio Code.app"
 ```
-
-Built for [Leader Key](https://github.com/mikker/LeaderKey), but any launcher that can
-run a shell command works.
 
 ## What it does
 
@@ -38,40 +35,19 @@ cd macos-app-cycle
 make install            # → ~/.local/bin/macos-app-cycle (PREFIX=/usr/local to change)
 ```
 
-The app that runs the command (your launcher) needs Accessibility permission:
-System Settings → Privacy & Security → Accessibility. Without it, switching still works,
-but cycling fails with an error saying so.
+## Usage
 
-## Leader Key
+Bind a hotkey per app to the command, using any tool that can run a shell command on a
+hotkey, and pass the path of the app's bundle.
 
-Use a **command** action instead of an **application** action. `iconPath` and `label`
-keep the app's icon and name in the cheatsheet:
+The tool decides what to do from the app that is in front when it runs, so whatever runs
+it must not take focus itself. A hotkey daemon, or a launcher whose window does not
+activate it, works. A launcher that brings its own window into focus becomes the front
+app, and the target app is then never seen as already in front.
 
-```json
-{
-  "key": "c",
-  "type": "command",
-  "value": "~/.local/bin/macos-app-cycle '/Applications/Visual Studio Code.app'",
-  "label": "Visual Studio Code",
-  "iconPath": "/Applications/Visual Studio Code.app"
-}
-```
-
-Leader Key runs commands through `$SHELL -c`, and its panel does not take focus from the
-app you are in, so the command sees that app as the frontmost one.
-
-### Hold the leader to keep cycling
-
-In stock Leader Key the panel closes after each action, so cycling means pressing the
-leader key again every time. The
-[`personal-patches`](https://github.com/7rulnik/LeaderKey/tree/personal-patches) branch
-of my Leader Key fork adds:
-
-- **Hold to repeat:** while the leader key is held, actions run immediately and the
-  panel stays open: hold the leader and tap `c c c` to walk through the windows, release
-  to close.
-- **No fade-out delay:** the Mini theme no longer waits for its 50 ms fade-out before
-  running an action.
+The app that runs the command needs Accessibility permission: System Settings → Privacy &
+Security → Accessibility. Without it, switching still works, but cycling fails with an
+error saying so.
 
 ## Debugging
 

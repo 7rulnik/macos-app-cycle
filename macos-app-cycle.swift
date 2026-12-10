@@ -12,7 +12,7 @@
 //                            presses visit every window on that display
 // No window on the active display → behave as if the current window's display were active
 //
-// Needs Accessibility permission for the app that runs it (e.g. Leader Key).
+// Needs Accessibility permission for the app that runs it.
 // Build: make install  (or: swiftc -O macos-app-cycle.swift -o macos-app-cycle)
 
 import AppKit
@@ -127,7 +127,7 @@ guard let front, front.bundleIdentifier == bundleID else {
 }
 
 guard trusted else {
-  fail("macos-app-cycle needs Accessibility: System Settings → Privacy & Security → Accessibility → enable the app that runs it (e.g. Leader Key)")
+  fail("macos-app-cycle needs Accessibility: System Settings → Privacy & Security → Accessibility → enable the app that runs it")
 }
 
 // Already in front: work on the active display; if the app has no window there, on the
