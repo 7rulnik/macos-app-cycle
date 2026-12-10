@@ -126,8 +126,17 @@ guard let front, front.bundleIdentifier == bundleID else {
   exit(0)
 }
 
+// Privacy & Security → Accessibility ("Device Control and Data Access" on macOS 27).
+let accessibilitySettings = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!
+
 guard trusted else {
-  fail("macos-app-cycle needs Accessibility: System Settings → Privacy & Security → Accessibility → enable the app that runs it")
+  NSWorkspace.shared.open(accessibilitySettings)
+  fail("""
+    macos-app-cycle needs Accessibility permission for the app that runs it.
+    Opened System Settings → Privacy & Security → Accessibility (on macOS 27: "Device Control and Data Access").
+    Add the app with + and switch it on. If it is already on, remove it with − and add it again \
+    (a rebuilt or re-signed app keeps a stale entry).
+    """)
 }
 
 // Already in front: work on the active display; if the app has no window there, on the

@@ -46,8 +46,13 @@ activate it, works. A launcher that brings its own window into focus becomes the
 app, and the target app is then never seen as already in front.
 
 The app that runs the command needs Accessibility permission: System Settings → Privacy &
-Security → Accessibility. Without it, switching still works, but cycling fails with an
-error saying so.
+Security → Accessibility, called **Device Control and Data Access** on macOS 27. Without
+it, switching still works, but cycling fails: the command exits with an error and opens
+that settings page. Add the app with **+** and switch it on.
+
+If the app is already listed and switched on but cycling still fails, remove it with **−**
+and add it again. macOS ties the permission to the app's code signature, so an app that
+was rebuilt or re-signed keeps a stale entry.
 
 ## Debugging
 
